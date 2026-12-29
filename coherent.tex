@@ -1,0 +1,547 @@
+% !TEX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt,headsep=7mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=.91]{sourcesanspro}
+\usepackage{microtype,booktabs,xcolor,enumitem,fancyhdr}
+\definecolor{ink}{HTML}{17334B}
+\definecolor{sea}{HTML}{09645D}
+\usepackage[unicode,colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+  pdftitle={Logarithmic density for coherent congruence sieves},pdfauthor={Juan Camilo Osorio Oviedo}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}J. C. Osorio Oviedo}
+\fancyhead[R]{\small\sffamily\color{ink}Coherent congruence sieves}
+\fancyfoot[C]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1pt}
+\setlength{\emergencystretch}{1.8em}
+\setlist{nosep,leftmargin=*}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\rd}{\mathrm d}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\pauth}{\par\vspace{8pt}{\large Juan Camilo Osorio Oviedo}\par
+{\small\href{mailto:jucosorioov@unal.edu.co}{jucosorioov@unal.edu.co}\enspace
+$\cdot$\enspace 29 December 2026}\par}
+\newcommand{\aiack}{\paragraph{Research assistance.}
+OpenAI Codex developed the argument, wrote the manuscript and prepared
+the code. Separate AI agents reviewed the arguments.
+No human peer review is claimed.}
+\newcommand{\hdr}[1]{\begin{center}
+{\small\sffamily\bfseries\color{sea}ERD\H OS PROBLEM 25\quad $\cdot$\quad RESEARCH NOTE}\par\vspace{8pt}
+{\LARGE\bfseries\color{ink}#1\par}\pauth\end{center}}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\pp}{P^+}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cB}{\mathcal B}
+\DeclareMathOperator{\lcm}{lcm}
+
+\newcommand{\dd}{\mathcal D}
+\newcommand{\prob}{\mathbb P}
+\newcommand{\mass}{\nu_X}
+\newcommand{\V}{\mathcal V}
+\newcommand{\blk}{\mathcal P}
+\newcommand{\low}[2]{#1_{\le #2}}
+\newcommand{\hi}[2]{#1_{> #2}}
+\newcommand{\eqdef}{\coloneqq}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\begin{document}
+\hdr{Logarithmic density for coherent congruence sieves}
+\begin{abstract}
+For every set of moduli, choose one residue per modulus, with the residues
+agreeing modulo each pairwise greatest common divisor. We prove that
+the union of the progressions, each starting at the first representative
+at least its modulus, has logarithmic density equal to the limit of the
+periodic densities. For a finite family of full periodic density $\beta$,
+its normalized harmonic weight up to any cutoff is
+$O(\beta\log(e/\beta))$, uniformly in the common profinite shift.
+The proof removes a block of prime factors to make room for an upper
+sieve. Randomly adjoining primes controls the cases in which removing
+a block would destroy the covering property. These results give a
+partial answer to Erd\H os Problem~25.
+\end{abstract}
+
+\section{Result and context}
+
+For $\dd\subseteq\N$ choose $a_q\bmod q$ for $q\in\dd$. Write
+\[
+ B=\{n\ge1:\ \exists q\in\dd,\ q\le n,\ n\equiv a_q\pmod q\},
+ \qquad
+ \mass(E)=\frac1{H_X}\sum_{\substack{n\le X\\n\in E}}\frac1n,
+ \qquad H_X=\sum_{n\le X}\frac1n .
+\]
+Erd\H os Problem~25 asks whether $\mass(\N\setminus B)$ always
+has a limit \cite{EP}. For a finite subfamily, dropping $q\le n$ gives
+a periodic union. Its density is the Haar probability of the same
+union in $\widehat{\mathbb Z}$, the profinite integers. Let $\beta$
+be the supremum of these finite densities. Equivalently, $\beta$ is
+the Haar measure of the full union, by continuity from below.
+
+Call a family \emph{coherent} if $a_q\equiv a_r\bmod\gcd(q,r)$ for
+every $q,r\in\dd$. By the Chinese remainder theorem and compactness
+this means that some $b\in\widehat{\mathbb Z}$ gives all its residues.
+
+\begin{theorem}\label{t:main}
+For every coherent family, $\mass(B)\longrightarrow\beta$.
+For all $X\ge1$ there is also an absolute bound
+\begin{equation}\label{uniform}
+             \mass(B)\ll \beta\log(e/\beta)
+\end{equation}
+with right hand side interpreted as zero at $\beta=0$.
+\end{theorem}
+
+The theorem allows unbounded numbers of prime factors in the moduli,
+arbitrary exponents, and common shifts without an ordinary integer
+representative. Pairs prescribing opposite parities at even moduli
+already fall outside its hypothesis. The general question remains open
+in this work.
+
+The unshifted case is the theorem of Davenport and Erd\H os
+\cite{DE}. For general residues, Chojecki \cite{Ch} handles summable
+reciprocals and pairwise coprime moduli. Plasma \cite{Pl} gives other
+cases, including bounded numbers of distinct prime factors, and proves
+a coherent estimate with a factor of order $\log\log X$ using a
+maximal matching divisor. We use that divisor and the idea of
+retaining small prime factors in a translated sieve. To avoid the
+loss over all possible quotients we compare adjacent groups of scales.
+The new steps are the change of measure in Section~\ref{s:aug} and
+the choice of the first group with many successful deletions in
+Section~\ref{s:last}.
+
+\begin{corollary}\label{c:mix}
+The limit $\mass(B)\to\beta$ also holds if the family is a union of
+coherent subfamilies of periodic union measures $\beta_j$ such that
+$\sum_{j:\beta_j>0}\beta_j\log(e/\beta_j)<\infty$. In particular it
+holds for any finite number of common profinite shifts.
+\end{corollary}
+\begin{proof}
+Each coherent subfamily can be approximated by a finite prefix with
+arbitrarily small upper logarithmic density of the difference, by the
+limit in Theorem~\ref{t:main} and inclusion. For a finite union add
+these errors. For a countable union, \eqref{uniform} bounds the tail
+at every $X$ by a constant times the tail of the convergent series.
+Every finite prefix has its periodic density as logarithmic density.
+Taking suprema and then letting the errors tend to zero gives the result.
+\end{proof}
+
+\section{A uniform estimate with a fixed initial family}
+
+We prove a finite form which controls new hits outside a fixed initial
+union. Throughout, $X\ge2$ is an integer. Discard $q>X$ and choose an
+ordinary integer $b$ realizing all retained residues. For $1\le P\le X$
+put $\dd_0=\{q\in\dd:q\le P\}$. We also allow $\dd_0=\varnothing$
+with $P=1$. Let $E$ consist of $n\in B\cap[1,X]$ such that no $q\in\dd_0$
+divides $n-b$, including inactive old moduli in this last test.
+
+Let $V$ be a random integer supported on primes $\le X$, with
+independent exponents satisfying $\prob(v_p(V)\ge k)=p^{-k}$.
+Its law $\mu$ is the distribution of the same valuations of a Haar
+integer. In particular,
+\[
+ \mu(m)=\frac1{mZ_X}\quad(P^+(m)\le X),\qquad
+ Z_t=\prod_{p\le t}(1-1/p)^{-1}\asymp\log(2t).
+\]
+Take $P^+(1)=1$. Define
+\[
+ U=\{v:\exists q\in\dd,\ q\le X,\ q\mid v\},
+ \qquad S=\{v:\forall q\in\dd_0,\ q\nmid v\}.
+\]
+Choose $\tau\in(0,1]$ with $\mu(U\cap S)\le\tau$ and put
+$s=\log(e/\tau)$. If $\mu(U\cap S)=0$, then $E$ is empty, as a
+matching active class outside the old classes would exhibit a nonempty
+finite periodic difference.
+
+\begin{proposition}\label{t:finite}
+There are absolute constants $A>1$, $W_0>2$ and $c>0$ with the
+following property. Put $W=\max(W_0,P)$ and
+\[
+ N=\max\bigl(\{i\in\N:X^{A^{-i}}\ge W\}\cup\{0\}\bigr).
+\]
+Then
+\begin{equation}\label{main}
+ \mass(E)\ll \tau s+\tau(1+\log\log W)
+                       \exp\{-c(N/s)^{1/4}\}.
+\end{equation}
+The implied constant is absolute.
+\end{proposition}
+
+\begin{proof}[Deduction of Theorem~\ref{t:main}]
+With the old family empty and $\tau=\beta>0$, \eqref{main} gives
+\eqref{uniform}. For $X=1$ an active hit forces $\beta=1$.
+For the limit take all old moduli up to $P$ and write $\beta_P$
+for their periodic density. Take $\tau=\beta-\beta_P$ if positive.
+For fixed $P$, $N\to\infty$ with $X$, and the old full union has
+logarithmic density $\beta_P$. This gives
+\[
+ \limsup_{X\to\infty}\mass(B)\le\beta_P+
+            C(\beta-\beta_P)\log\frac{e}{\beta-\beta_P}.
+\]
+If $\beta=\beta_P$, all finite periodic differences are empty.
+Conversely the delayed old union differs in only finitely many
+places from its periodic counterpart, so the lower limit is at
+least $\beta_P$. Now let $P\to\infty$.
+\end{proof}
+
+\section{Two bounds for shifted integers}
+
+We recall the upper sieve estimate used below. In any real interval
+of length $T\ge z^5$, the number of integers with no prime divisor
+$\le z$ is $O(T/\log z)$ for $z\ge2$. The interval may be translated
+arbitrarily, and zero is excluded. For completeness, square the divisor
+sum with real weights $\lambda_d$ on squarefree $d\le z$,
+$\lambda_1=1$. This gives an upper bound with main term
+$T\sum_{d,e}\lambda_d\lambda_e/[d,e]$ and error
+$O((\sum_d|\lambda_d|)^2)$. Writing
+$u_r=\sum_{r\mid d}\lambda_d/d$ diagonalizes the form as
+$\sum_r\varphi(r)u_r^2$. Take $u_r=\mu_{\rm M}(r)/(\varphi(r)G)$
+for squarefree $r\le z$, where $\mu_{\rm M}$ is the M\"obius function
+and $G=\sum_{r\le z}\mu_{\rm M}(r)^2/\varphi(r)\gg\log z$.
+The last bound follows from the positive density of squarefree integers.
+Inversion gives $\lambda_1=1$, $|\lambda_d|\le d$, and the main term
+is $T/G$. The error is $O(z^4)$. We will also use Mertens' theorems
+and $\sum_{p\le z}(\log p)/(p-1)\ll\log(2z)$.
+
+For $n\in E$ let $m$ be the largest positive integer $\le n$ dividing
+$n-b$ and divisible by some retained modulus. It exists because there
+is an active hit. Then $m\in U\cap S$, and $(n-b)/m$ has no prime
+divisor $\le n/m$, since otherwise we could enlarge $m$. If $n=b$,
+maximality forces $n/m<2$. This is the maximal divisor argument of
+\cite{Pl}. In a dyadic interval $T\le n/m<2T$ the sum of $1/n$ for
+a fixed $m$ is $O(1/(m\log(2T)))$, by the upper sieve with
+$z=T^{1/6}$ or direct counting for bounded $T$.
+
+Fix a sufficiently large absolute integer $h$, then take $a=8h$,
+$A=4a$ and $z_i=X^{A^{-i}}$ for $i\ge0$. The choice of $h$
+will be justified in Lemma~\ref{l:smooth}. We fix $h$ first, then
+$A$, then $W_0$ and finally $C_0$ in Section~4, all absolutely.
+For $n\in E$ put
+\[
+ R=\max\{0\le i\le N:n/m\le z_i\}.
+\]
+For every fixed $0\le r\le N$ and set of integers $L$,
+\begin{equation}\label{band}
+ \mass\{n\in E:R=r,\ m\in L\}
+ \ll \bigl(1+\one_{r=N}\log\log W\bigr)\mu(L\cap U\cap S).
+\end{equation}
+Indeed for $r<N$ one sums the dyadic estimate over
+$z_{r+1}<n/m\le z_{r+1}^A$, at a cost $O_A(1/m)$.
+For $r=N$ use $n/m\le z_N<W^A$. In each case $Z_X/H_X\ll1$.
+
+For $1\le i\le N$ let $\blk_i$ be the block of primes in
+$(z_i,z_{i-1}]$. Write $v_i$ for the factor of $v$ supported there,
+and $v^{-i}=v/v_i$. Call $i$ \emph{eligible} for $v$ when
+$v_i$ is a single prime exceeding $z_i^a$, of exponent one.
+Under $\mu$ the probabilities of an empty and an eligible block are
+\[
+ e_i=\prod_{p\in\blk_i}(1-1/p),\qquad
+ u_i=e_i L_i,\qquad L_i=\sum_{z_i^a<p\le z_{i-1}}\frac1p .
+\]
+As $z_i\to\infty$, $e_i\to 1/A$ and $L_i\to\log4$. Choose $W_0$
+so that throughout $e_i\ge1/(2A)$, $u_i\ge\rho=(\log4)/(2A)$
+and $L_i$ is bounded above and below by positive constants.
+
+Let $d_i$ be the full $z_i$-smooth part of $|n-b|$, with $d_i=\infty$
+when $n=b$. For finite $d_i$ put
+\[
+ B_i=\hi m{z_{i-1}},\qquad y_i=B_i d_i ,
+\]
+where $\hi v t$ and $\low v t$ denote the parts of $v$ supported
+on primes above $t$ and at most $t$, respectively.
+\begin{lemma}\label{l:transfer}
+At a fixed $i\le N$, restrict $n\in E$ to $i\le R$, $i$ eligible
+for $m$, $d_i\le z_i^h$. The measure of these integers transported
+to $y_i$ is bounded by $C\mu$ with an absolute constant.
+\end{lemma}
+\begin{proof}
+Write $m=B_i p c_i$ with $c_i\mid d_i$. Then
+\[
+ z_i^a<n/B_i\le z_i^{A+h+1}.
+\]
+For a fixed $y_i$, the factors $B_i$ and $d_i$ are determined.
+We have $n\equiv b\bmod y_i$, and $(n-b)/y_i$ has no prime
+divisor $\le z_i$. In each full dyadic interval for $n/y_i$
+meeting the indicated range the length is at least
+$z_i^{a-h}/2\ge z_i^5$. The sieve bounds the sum of $1/n$ there
+by $O(1/(y_i\log z_i))$. There are $O_A(\log z_i)$ intervals.
+Division by $H_X$ gives $O(\mu(y_i))$ as asserted.
+\end{proof}
+
+\section{Simultaneous control of the small prime factors}
+
+Take $I_0$ to be the least power of two at least $C_0s$, for a large
+absolute $C_0$. If $N<2I_0$, summing \eqref{band} proves \eqref{main}
+by increasing the absolute constant, since $N/s<4C_0$. Assume henceforth
+that $N\ge2I_0$. Use the complete windows
+\[
+ J_I=[I,2I)\cap\N,\qquad I=I_0,2I_0,4I_0,\ldots,\qquad 2I-1\le N .
+\]
+\begin{lemma}\label{l:smooth}
+For $h$, then $C_0$, sufficiently large, outside a set of $\mass$-measure
+$O(\tau)$ we have, simultaneously in all complete windows,
+\begin{equation}\label{small}
+          \#\{i\in J_I:d_i>z_i^h\}\le \rho I/16 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $\eta=A^{-I_0}$ and $\eps=\sqrt\eta$. Discard $n<X^\eps$,
+of mass $O(\eps+1/\log X)=O(\eps)$ since $N\ge2I_0$.
+If $d_{I_0}>X^{\eps/2}$, accumulating prime factors $\le X^\eta$
+gives a divisor of $n-b$ in $(X^{\eps/2},X^{\eps/2+\eta}]$.
+This also works for $n=b$ by using powers of $2$. Thus
+\[
+ \sum_{\substack{p\le X^\eta,\ p^k\le X^{\eps/2+\eta}\\ k\ge1,\ p^k\mid n-b}}
+       \log p\ge (\eps/2)\log X .
+\]
+For $n\ge X^\eps$ each divisibility condition has harmonic probability
+at most $1/p^k$, since $p^k<X^\eps$. Indeed $n=r+jp^k$ with $0\le r<p^k$ and
+$1\le j\le\floor{X/p^k}$. Thus $1/n\le1/(jp^k)$ with distinct
+$j$ for distinct $n$, giving a sum at most $H_X/p^k$. The expectation
+of the displayed sum on this range is $O(\eta\log X)$, so we discard
+another $O(\eps)$ by Markov's inequality.
+
+On the remaining range the law of $d_{I_0}$ is dominated by an absolute
+constant times the law of $\low V{z_{I_0}}$. Indeed for a given $d$
+we sieve $(n-b)/d$ in dyadic intervals for $n/d$ of length at least
+$X^{\eps/2}/2\ge (X^\eta)^5$. There are $O(\log X)$ such intervals.
+The normalized weight is $O(1/(d\log(X^\eta)))$, comparable as a
+bound to $1/(dZ_{X^\eta})$. All later $d_i$ are determined by this
+first smooth part.
+
+Under $\mu$ let $T_i=\log(\low V{z_i})/\log z_i$. We have
+$\E\exp(T_i/2)\ll1$ absolutely. Indeed for $z=z_i$ the product
+of $(1-1/p)/(1-p^{-1+1/(2\log z)})$ over $p\le z$ has logarithm
+$O(\sum_{p\le z}(\log p)/(p\log z))=O(1)$, using $z\ge W_0$ with
+$W_0$ sufficiently large. Set $g(t)=\min(1,t^2/h^2)$ for $t\ge0$.
+The mean of $G_I=\sum_{i\in J_I}g(T_i)$ is $O(I/h^2)$.
+Choose $h$ so large that this is at most $\rho I/32$.
+This is possible because $\rho=(\log4)/(64h)$.
+
+We give the concentration detail needed for a bound uniform in $\tau$.
+Start with $T_{2I-1}$, and for $j=2I-2,\ldots,I$ use
+\[
+ T_j=U_j+A^{-1}T_{j+1},\qquad
+ U_j=\frac{\log V_{j+1}}{\log z_j}.
+\]
+These $I$ inputs are independent and nonnegative, all with the same
+absolute exponential moment bound since $U_j\le T_j$. Changing any
+one input by $w$ changes $G_I$ by at most
+$2|w|/(h(1-A^{-1}))$, by the Lipschitz bound on $g$ and a geometric
+sum. Expose the inputs successively. Each conditional expectation
+difference $D$ in the Doob martingale is bounded in absolute value
+by $C(Z+\E Z)$ for the newly exposed input $Z$, by comparison with
+an independent copy. Thus conditionally on the past
+$\E(D)=0$ and $\E(D^2e^{t_0|D|})\ll1$ for an absolute $t_0>0$.
+Taylor's inequality gives $\E(e^{tD})\le e^{Ct^2}$ conditionally
+for $0\le t\le t_0$. Iterating and applying Markov with
+$0<t\le\min(t_0,\rho/(64C))$ fixed gives
+$\prob(G_I>\rho I/16)\ll e^{-c I}$. This bounds the probability
+of violating \eqref{small} under the dominating law. A sum over
+windows, together with $O(\eps)$, is $O(\tau)$ on increasing $C_0$.
+\end{proof}
+
+\section{Randomly adjoining primes}\label{s:aug}
+
+Independently in every block $i\in J_I$ of the complete windows,
+choose a random factor $M_i$. With probability $1-\theta_i$ use $1$,
+and otherwise choose one prime $p\in(z_i^a,z_{i-1}]$ with conditional
+probability $1/(pL_i)$, where
+\[
+ \theta_i=I^{-3/4}s^{-1/4}.
+\]
+Take $M$ to be their product, independent of $V$. Write
+\[
+ f(v)=\prob(vM\in U),\qquad F=\{v:f(v)>\rho/64\}.
+\]
+Both $U$ and $F$ are increasing under divisibility, and adjoining
+these primes preserves membership in $S$ in both directions.
+
+\begin{lemma}\label{l:tilt}
+We have $\prob(VM\in U\cap S)\ll\tau$ and $\mu(F\cap S)\ll\tau$.
+\end{lemma}
+\begin{proof}
+Let $K_i(v)$ count the distinct prime factors of $v$ in the upper
+subinterval $(z_i^a,z_{i-1}]$. The density of the law of $VM$ relative
+to $\mu$ is
+\begin{equation}\label{density}
+ D(v)=\prod_i\left(1-\theta_i+\theta_i K_i(v)/L_i\right),
+\end{equation}
+where the product is over the chosen blocks. Indeed multiplying $V$
+by a fixed $p$ gives density $p\one_{p\mid v}$. The factors are
+independent under $\mu$, and $K_i(V)$ is a sum of independent
+Bernoulli variables with mean $L_i$. Put $r=2s$. We have
+$r\theta_i/L_i\le1$ for $C_0$ large. Using $1+t\le e^t$ and the
+Bernoulli moment generating function, the $r$-th moment of each
+factor is at most
+\[
+ \exp\{L_i(e^{r\theta_i/L_i}-1-r\theta_i/L_i)\}
+ \le\exp(C r^2\theta_i^2).
+\]
+Since $\sum_i\theta_i^2\le s^{-1/2}\sum_I I^{-1/2}\ll1/s$,
+we have $\|D\|_r\ll1$. H\"older's inequality gives
+$\prob(VM\in U\cap S)\ll\tau^{1-1/r}\ll\tau$. On $S$ this
+probability integrates $f$, giving the second assertion.
+\end{proof}
+
+For an increasing event $G$ call a block pivotal at $v\in G$ if
+$v^{-i}\notin G$. In each complete window we need two different
+estimates.
+\begin{lemma}\label{l:delete}
+For $J=J_I$ the following bounds hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The $\mu$-measure of $v\in U\cap S$ having fewer than
+$\rho I/4$ eligible $i\in J$ with $v^{-i}\in F$ is at most
+$C\tau\exp(-c(I/s)^{1/4})$.
+\item The $\mu$-measure of $y\in F\cap S$ having fewer than
+$\rho I/4$ eligible $i\in J$ with $y^{-i}\in F$ is at most
+$C\min(\tau,I^{-1/2})$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Independence and $u_i\ge\rho$ give probability at most $e^{-c_1I}$
+of fewer than $\rho I/2$ eligible blocks by the Chernoff bound.
+For (i) this is $O(\tau\exp(-c(I/s)^{1/4}))$ by $I\ge C_0s$,
+taking $C_0$ large.
+
+For any remaining $v$ counted in (i), at least $\rho I/4$ eligible
+blocks have $f(v^{-i})\le\rho/64$. For each index on this list,
+the probability that either $M_i\ne1$ or $v^{-i}M\in U$ is at most
+$\theta_i+\rho/64\le1/4$. Markov's inequality shows that with
+probability at least $1/2$ at least half the list has neither
+property. Hence $y=vM\in U\cap S$ has at least $\rho I/8$ eligible
+pivotal blocks for $U$. Writing $L$ for the remaining exceptional
+set of $v$ and $Q$ for these outputs in $U\cap S$ with many pivotal
+blocks, we have $\mu(L)/2\le\prob(V\in L,\ VM\in Q)$.
+
+Conditionally on $VM=y$, the variables $M_i$ remain independent
+between blocks, since the pairs $(V_i,M_i)$ were independent.
+For any eligible block of $y$, the conditional probability of a
+contribution from $M_i$ is exactly
+\begin{equation}\label{posterior}
+     \frac{\theta_i/L_i}{1-\theta_i+\theta_i/L_i}\gg\theta_i.
+\end{equation}
+If $V\in U$ then none of the eligible pivotal blocks of $y$ can have
+come from $M_i$, since removing such a block would leave a multiple
+of $V$. Thus for $y$ as above the conditional probability that
+$V\in U$ is at most $\exp(-c I\theta_i)$. Integrating gives
+$\mu(L)/2\le \exp(-c I\theta_i)\prob(VM\in U\cap S)$.
+Lemma~\ref{l:tilt} and $I\theta_i=(I/s)^{1/4}$ prove (i).
+
+For (ii) we have the bound $O(\tau)$ already. Except on the same
+exponentially small event of too few eligible blocks, each $y$ in
+(ii) has at least $\rho I/4$ eligible pivotal blocks for $F$.
+Let $J_i=\one_{V_i\ne1}$. Condition on all other blocks and the
+remaining prime factors. If $b_0$ is the indicator of $F$ with
+block $i$ empty and $b_1$ its conditional mean with the block
+sampled from its full law (including the empty state), the conditional covariance of $\one_F$ and $J_i$
+is $e_i(b_1-b_0)$. By monotonicity the conditional probability of an
+eligible pivotal block is at most $b_1-b_0$. Since $J_i$ is
+independent of the conditioning data, after averaging and summing
+we obtain
+\[
+ \sum_{i\in J}\prob(i\text{ eligible and pivotal for }F)
+ \le 2A\Cov\left(\one_F,\sum_{i\in J}J_i\right)\ll\sqrt I
+\]
+by Cauchy--Schwarz and $\Var(\sum_{i\in J}J_i)\le I$.
+Markov's inequality proves (ii).
+\end{proof}
+
+\section{The first successful window}\label{s:last}
+
+\begin{proof}[Proof of Proposition~\ref{t:finite}]
+It remains to treat $N\ge2I_0$. Discard the set from
+Lemma~\ref{l:smooth}. By \eqref{band}, integers with $R<2I_0$
+cost $O(I_0\tau)=O(s\tau)$.
+
+For each remaining $n$ use only complete windows contained in
+$[1,R]$. Say that an index $i$ succeeds if it is eligible for $m$,
+$d_i\le z_i^h$, and $y_i\in F$. Then also $y_i\in S$, because its
+valuations at all primes $\le P$ agree with those of $n-b$.
+Call a window successful if at least $\rho I/8$ indices succeed.
+
+First suppose no window is successful. The last available window
+has $I\asymp R$. Since $m^{-i}\mid y_i$ whenever $d_i$ is finite,
+\eqref{small} implies that $m$ lies in the exceptional set of
+Lemma~\ref{l:delete}(i). Indeed $\rho I/4$ qualifying indices
+there would leave at least $3\rho I/16$ successes here. By
+\eqref{band} the cost over $R<N$ is at most
+\[
+ C\tau\sum_{r\ge2I_0}\exp(-c(r/s)^{1/4})\ll\tau s .
+\]
+The term for $R=N$ costs at most the second term of \eqref{main}
+up to an absolute factor, decreasing $c$ if needed.
+
+Now assign each other $n$ to its \emph{first} successful window.
+The indicator of assignment to $J_I$ is bounded by $8/\rho$ times
+the fraction of indices there which succeed and for which the
+preceding window, if any, failed. At $I=I_0$ the cost is
+$O(\mu(F\cap S))=O(\tau)$ by Lemmas~\ref{l:transfer} and
+\ref{l:tilt}, applied at each fixed index and then averaged.
+
+For $I>I_0$ fix a successful $i\in J_I$ and put $y=y_i$.
+For any $k$ in the preceding window $J_{I/2}$, the block $k$ of $y$
+agrees with that of $m$, and
+\begin{equation}\label{compare}
+                         y^{-k}\mid y_k .
+\end{equation}
+Indeed, above block $k$ the factors agree, the left side has
+block $k$ empty, and below that block every factor of the left
+side divides the full smooth part of $|n-b|$. If at least a
+fraction $\rho/4$ of the preceding indices were eligible for $y$
+with $y^{-k}\in F$, then \eqref{compare}, monotonicity and
+\eqref{small} would make the preceding window successful.
+Consequently $y$ is exceptional for Lemma~\ref{l:delete}(ii) on
+that window. Lemma~\ref{l:transfer} and the same averaging bound
+the cost of this first successful window by
+$O(\min(\tau,I^{-1/2}))$. Finally
+\[
+ \sum_{\substack{I\ge I_0\\ I\ \mathrm{dyadic}}}
+              \min(\tau,I^{-1/2})\ll \tau\log(e/\tau),
+\]
+by splitting at $I=\tau^{-2}$. This proves \eqref{main}.
+\end{proof}
+
+\paragraph{Scope of the argument.}
+The progression sieve in Lemma~\ref{l:transfer} uses a single
+residue for $B_i d_i$. The divisibility in \eqref{compare} uses
+one shifted integer across all blocks. These steps do not apply
+directly to unrelated residues. The accompanying programs test
+finite instances of the divisor comparisons, the change of measure
+and the pivotal-block identities. The bounds at growing scales use
+the proof above.
+
+\aiack
+\begin{thebibliography}{9}
+\bibitem{EP} T. F. Bloom, \href{https://www.erdosproblems.com/25}
+{Erd\H os Problem 25}. See also the
+\href{https://erdosproblemaday.com/problem/25}{Erd\H os Problem a Day entry}
+and the \href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/25.lean}{Formal Conjectures statement}.
+\bibitem{Ch} P. Chojecki,
+\href{https://www.ulam.ai/research/erdos25.pdf}{Truncated Congruence
+Sieves and Erd\H os Problem 25}, note dated 19 March 2026.
+\bibitem{DE} H. Davenport and P. Erd\H os,
+\emph{On sequences of positive integers}, J. Indian Math. Soc.
+(N.S.) 15 (1951), 19--24.
+\bibitem{Pl} Plasma AI,
+\href{https://github.com/plasma-ai/erdos/tree/14395a4a7365b2a9884b34bd8436f879cf6b9974/wiki/research/erdos_25}{Research notes on Erd\H os 25},
+snapshot \texttt{14395a4} (2026). In particular,
+\href{https://github.com/plasma-ai/erdos/blob/14395a4a7365b2a9884b34bd8436f879cf6b9974/wiki/research/erdos_25/coherent_maximal_matching.md}{coherent maximal matching},
+\href{https://github.com/plasma-ai/erdos/blob/14395a4a7365b2a9884b34bd8436f879cf6b9974/wiki/research/erdos_25/coherent_power_cutoff.md}{coherent power cutoff}
+and \href{https://github.com/plasma-ai/erdos/blob/14395a4a7365b2a9884b34bd8436f879cf6b9974/wiki/research/erdos_25/squarefull_kernel_truncation.md}{squarefull-kernel truncation}.
+\end{thebibliography}
+\end{document}

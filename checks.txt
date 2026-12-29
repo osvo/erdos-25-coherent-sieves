@@ -1,0 +1,5 @@
+divisibility: {'comparisons': 61608, 'maximal': 10283, 'old_tests': 97179, 'periods': 7, 'zero': 15}
+example: periodic = 15/49 hits = 151 harmonic (rounded) = 0.1877223008
+augmentation: atoms = 729 eligible posteriors = 405
+pivotal covariance identities = 768
+uncapped: atoms = 64 upsets = 20 conditional bounds = 946
